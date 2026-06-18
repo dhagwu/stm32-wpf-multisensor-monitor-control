@@ -1,0 +1,302 @@
+﻿<UserControl x:Class="MultiSensorUpper.Views.Pages.ReportView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0"
+                   Text="测试报告与数据导出"
+                   FontSize="28"
+                   FontWeight="Bold"
+                   Margin="0,0,0,20" />
+
+        <UniformGrid Grid.Row="1"
+                     Columns="3"
+                     Margin="0,0,0,16">
+
+            <Border Background="White"
+                    CornerRadius="8"
+                    Padding="16"
+                    Margin="0,0,12,0">
+
+                <StackPanel>
+                    <TextBlock Text="记录状态"
+                               Foreground="#6B7280" />
+
+                    <TextBlock Text="{Binding IsRecording, StringFormat=正在记录：{0}}"
+                               FontSize="20"
+                               FontWeight="Bold"
+                               Margin="0,8,0,0" />
+
+                    <TextBlock Text="{Binding RecordCount, StringFormat=记录数量：{0}}"
+                               Margin="0,8,0,0" />
+
+                    <TextBlock Text="{Binding StartedAtText, StringFormat=开始：{0}}"
+                               Foreground="#6B7280"
+                               Margin="0,8,0,0" />
+
+                    <TextBlock Text="{Binding StoppedAtText, StringFormat=停止：{0}}"
+                               Foreground="#6B7280"
+                               Margin="0,4,0,0" />
+                </StackPanel>
+            </Border>
+
+            <Border Background="White"
+                    CornerRadius="8"
+                    Padding="16"
+                    Margin="0,0,12,0">
+
+                <StackPanel>
+                    <TextBlock Text="数据记录"
+                               FontSize="18"
+                               FontWeight="SemiBold"
+                               Margin="0,0,0,12" />
+
+                    <WrapPanel>
+                        <Button Content="开始记录"
+                                Width="90"
+                                Height="34"
+                                Command="{Binding StartRecordCommand}"
+                                Margin="0,0,8,8" />
+
+                        <Button Content="停止记录"
+                                Width="90"
+                                Height="34"
+                                Command="{Binding StopRecordCommand}"
+                                Margin="0,0,8,8" />
+
+                        <Button Content="清空记录"
+                                Width="90"
+                                Height="34"
+                                Command="{Binding ClearRecordCommand}"
+                                Margin="0,0,8,8" />
+                    </WrapPanel>
+                </StackPanel>
+            </Border>
+
+            <Border Background="White"
+                    CornerRadius="8"
+                    Padding="16">
+
+                <StackPanel>
+                    <TextBlock Text="导出"
+                               FontSize="18"
+                               FontWeight="SemiBold"
+                               Margin="0,0,0,12" />
+
+                    <WrapPanel>
+                        <Button Content="导出 CSV"
+                                Width="90"
+                                Height="34"
+                                Command="{Binding ExportCsvCommand}"
+                                Margin="0,0,8,8" />
+
+                        <Button Content="导出 JSON"
+                                Width="90"
+                                Height="34"
+                                Command="{Binding ExportJsonCommand}"
+                                Margin="0,0,8,8" />
+
+                        <Button Content="导出串口日志"
+                                Width="110"
+                                Height="34"
+                                Command="{Binding ExportSerialLogCommand}"
+                                Margin="0,0,8,8" />
+                    </WrapPanel>
+                </StackPanel>
+            </Border>
+
+        </UniformGrid>
+
+        <Border Grid.Row="2"
+                Background="White"
+                CornerRadius="8"
+                Padding="16"
+                Margin="0,0,0,16">
+
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="180" />
+                </Grid.RowDefinitions>
+
+                <DockPanel Grid.Row="0"
+                           Margin="0,0,0,12">
+
+                    <StackPanel DockPanel.Dock="Right"
+                                Orientation="Horizontal">
+
+                        <Button Content="最终验收检查"
+                                Width="120"
+                                Height="34"
+                                Command="{Binding RunFinalCheckCommand}"
+                                Margin="0,0,8,0" />
+
+                        <Button Content="完整验收 SELF_TEST"
+                                Width="150"
+                                Height="34"
+                                Command="{Binding RunFullFinalCheckCommand}" />
+                    </StackPanel>
+
+                    <StackPanel>
+                        <TextBlock Text="最终验收"
+                                   FontSize="18"
+                                   FontWeight="SemiBold" />
+
+                        <TextBlock Text="{Binding FinalCheckSummaryText}"
+                                   Foreground="#6B7280"
+                                   Margin="0,4,0,0" />
+                    </StackPanel>
+                </DockPanel>
+
+                <DataGrid Grid.Row="1"
+                          ItemsSource="{Binding FinalCheckItems}"
+                          AutoGenerateColumns="False"
+                          IsReadOnly="True"
+                          CanUserAddRows="False"
+                          HeadersVisibility="Column">
+
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="状态"
+                                            Binding="{Binding SeverityText}"
+                                            Width="80" />
+
+                        <DataGridTextColumn Header="检查项"
+                                            Binding="{Binding Name}"
+                                            Width="140" />
+
+                        <DataGridTextColumn Header="结果"
+                                            Binding="{Binding Result}"
+                                            Width="*" />
+
+                        <DataGridTextColumn Header="建议"
+                                            Binding="{Binding Suggestion}"
+                                            Width="*" />
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="3">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1.1*" />
+                <ColumnDefinition Width="1*" />
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0"
+                    Background="White"
+                    CornerRadius="8"
+                    Padding="16"
+                    Margin="0,0,8,0">
+
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <DockPanel Grid.Row="0"
+                               Margin="0,0,0,12">
+
+                        <StackPanel DockPanel.Dock="Right"
+                                    Orientation="Horizontal">
+
+                            <Button Content="生成预览"
+                                    Width="90"
+                                    Height="34"
+                                    Command="{Binding GeneratePreviewCommand}"
+                                    Margin="0,0,8,0" />
+
+                            <Button Content="保存 .md 报告"
+                                    Width="120"
+                                    Height="34"
+                                    Command="{Binding SaveMarkdownReportCommand}" />
+                        </StackPanel>
+
+                        <TextBlock Text="Markdown 测试报告预览"
+                                   FontSize="18"
+                                   FontWeight="SemiBold" />
+                    </DockPanel>
+
+                    <TextBox Grid.Row="1"
+                             Text="{Binding ReportPreview, Mode=OneWay}"
+                             FontFamily="Consolas"
+                             FontSize="13"
+                             TextWrapping="NoWrap"
+                             AcceptsReturn="True"
+                             AcceptsTab="True"
+                             VerticalScrollBarVisibility="Auto"
+                             HorizontalScrollBarVisibility="Auto"
+                             IsReadOnly="True" />
+
+                    <TextBlock Grid.Row="2"
+                               Text="{Binding LastOperationText}"
+                               FontFamily="Consolas"
+                               Foreground="#374151"
+                               Margin="0,12,0,0" />
+                </Grid>
+            </Border>
+
+            <Border Grid.Column="1"
+                    Background="White"
+                    CornerRadius="8"
+                    Padding="16"
+                    Margin="8,0,0,0">
+
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0"
+                               Text="最近记录数据"
+                               FontSize="18"
+                               FontWeight="SemiBold"
+                               Margin="0,0,0,12" />
+
+                    <DataGrid Grid.Row="1"
+                              ItemsSource="{Binding RecentRecords}"
+                              AutoGenerateColumns="False"
+                              IsReadOnly="True"
+                              CanUserAddRows="False"
+                              HeadersVisibility="Column">
+
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="时间"
+                                                Binding="{Binding TimeText}"
+                                                Width="150" />
+
+                            <DataGridTextColumn Header="Seq"
+                                                Binding="{Binding Data.Sequence}"
+                                                Width="70" />
+
+                            <DataGridTextColumn Header="温度℃"
+                                                Binding="{Binding Data.TemperatureC, StringFormat={}{0:F2}}"
+                                                Width="80" />
+
+                            <DataGridTextColumn Header="电位器%"
+                                                Binding="{Binding Data.PotPercent, StringFormat={}{0:F1}}"
+                                                Width="80" />
+
+                            <DataGridTextColumn Header="振动mg"
+                                                Binding="{Binding Data.VibrationMg}"
+                                                Width="80" />
+
+                            <DataGridTextColumn Header="报警"
+                                                Binding="{Binding Data.AlarmMask}"
+                                                Width="60" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

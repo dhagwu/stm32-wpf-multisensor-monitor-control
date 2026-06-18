@@ -1,0 +1,195 @@
+﻿<UserControl x:Class="MultiSensorUpper.Views.Pages.AlarmCenterView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <DockPanel Grid.Row="0"
+                   Margin="0,0,0,20">
+
+            <StackPanel DockPanel.Dock="Right"
+                        Orientation="Horizontal">
+
+                <Button Content="刷新状态"
+                        Width="90"
+                        Height="34"
+                        Command="{Binding RefreshStatusCommand}"
+                        Margin="0,0,8,0" />
+
+                <Button Content="确认报警"
+                        Width="90"
+                        Height="34"
+                        Command="{Binding AckAlarmCommand}"
+                        Margin="0,0,8,0" />
+
+                <Button Content="清除报警"
+                        Width="90"
+                        Height="34"
+                        Command="{Binding ClearAlarmCommand}" />
+            </StackPanel>
+
+            <TextBlock Text="报警中心"
+                       FontSize="28"
+                       FontWeight="Bold" />
+
+        </DockPanel>
+
+        <UniformGrid Grid.Row="1"
+                     Columns="3"
+                     Margin="0,0,0,16">
+
+            <Border Background="White"
+                    CornerRadius="8"
+                    Padding="16"
+                    Margin="0,0,12,0">
+                <StackPanel>
+                    <TextBlock Text="alarm_mask"
+                               Foreground="#6B7280" />
+
+                    <TextBlock Text="{Binding CurrentAlarmMaskText}"
+                               FontSize="26"
+                               FontWeight="Bold"
+                               Margin="0,8,0,0" />
+                </StackPanel>
+            </Border>
+
+            <Border Background="White"
+                    CornerRadius="8"
+                    Padding="16"
+                    Margin="0,0,12,0">
+                <StackPanel>
+                    <TextBlock Text="当前报警"
+                               Foreground="#6B7280" />
+
+                    <TextBlock Text="{Binding SummaryText}"
+                               FontSize="20"
+                               FontWeight="Bold"
+                               TextWrapping="Wrap"
+                               Margin="0,8,0,0" />
+                </StackPanel>
+            </Border>
+
+            <Border Background="White"
+                    CornerRadius="8"
+                    Padding="16">
+                <StackPanel>
+                    <TextBlock Text="说明"
+                               Foreground="#6B7280" />
+
+                    <TextBlock Text="alarm_mask 按位解析，20 = VIB_HIGH + MPU6050_ERROR"
+                               TextWrapping="Wrap"
+                               Margin="0,8,0,0" />
+                </StackPanel>
+            </Border>
+
+        </UniformGrid>
+
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0"
+                    Background="White"
+                    CornerRadius="8"
+                    Padding="16"
+                    Margin="0,0,8,0">
+
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0"
+                               Text="当前触发报警"
+                               FontSize="18"
+                               FontWeight="SemiBold"
+                               Margin="0,0,0,12" />
+
+                    <DataGrid Grid.Row="1"
+                              ItemsSource="{Binding ActiveAlarms}"
+                              AutoGenerateColumns="False"
+                              IsReadOnly="True"
+                              CanUserAddRows="False"
+                              HeadersVisibility="Column">
+
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Bit"
+                                                Binding="{Binding Bit}"
+                                                Width="60" />
+
+                            <DataGridTextColumn Header="值"
+                                                Binding="{Binding MaskValue}"
+                                                Width="60" />
+
+                            <DataGridTextColumn Header="代码"
+                                                Binding="{Binding Code}"
+                                                Width="150" />
+
+                            <DataGridTextColumn Header="说明"
+                                                Binding="{Binding Description}"
+                                                Width="*" />
+
+                            <DataGridTextColumn Header="状态"
+                                                Binding="{Binding ActiveText}"
+                                                Width="80" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </Border>
+
+            <Border Grid.Column="1"
+                    Background="White"
+                    CornerRadius="8"
+                    Padding="16"
+                    Margin="8,0,0,0">
+
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0"
+                               Text="设备事件 EVT"
+                               FontSize="18"
+                               FontWeight="SemiBold"
+                               Margin="0,0,0,12" />
+
+                    <DataGrid Grid.Row="1"
+                              ItemsSource="{Binding Events}"
+                              AutoGenerateColumns="False"
+                              IsReadOnly="True"
+                              CanUserAddRows="False"
+                              HeadersVisibility="Column">
+
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="时间ms"
+                                                Binding="{Binding TimestampMs}"
+                                                Width="90" />
+
+                            <DataGridTextColumn Header="类型"
+                                                Binding="{Binding EventType}"
+                                                Width="120" />
+
+                            <DataGridTextColumn Header="代码"
+                                                Binding="{Binding EventCode}"
+                                                Width="150" />
+
+                            <DataGridTextColumn Header="值"
+                                                Binding="{Binding Value}"
+                                                Width="*" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

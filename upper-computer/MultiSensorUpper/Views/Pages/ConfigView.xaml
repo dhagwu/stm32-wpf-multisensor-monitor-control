@@ -1,0 +1,188 @@
+﻿<UserControl x:Class="MultiSensorUpper.Views.Pages.ConfigView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+
+            <DockPanel Margin="0,0,0,20">
+                <StackPanel DockPanel.Dock="Right"
+                            Orientation="Horizontal">
+
+                    <Button Content="读取配置"
+                            Width="100"
+                            Height="34"
+                            Command="{Binding RefreshConfigCommand}"
+                            Margin="0,0,8,0" />
+
+                    <Button Content="全部下发"
+                            Width="100"
+                            Height="34"
+                            Command="{Binding ApplyAllCommand}" />
+                </StackPanel>
+
+                <TextBlock Text="参数配置"
+                           FontSize="28"
+                           FontWeight="Bold" />
+            </DockPanel>
+
+            <Border Background="White"
+                    CornerRadius="8"
+                    Padding="20"
+                    Margin="0,0,0,16">
+
+                <StackPanel>
+                    <TextBlock Text="当前配置"
+                               FontSize="18"
+                               FontWeight="SemiBold"
+                               Margin="0,0,0,12" />
+
+                    <TextBlock Text="{Binding ConfigSummaryText}"
+                               TextWrapping="Wrap"
+                               FontFamily="Consolas" />
+                </StackPanel>
+            </Border>
+
+            <Border Background="White"
+                    CornerRadius="8"
+                    Padding="20"
+                    Margin="0,0,0,16">
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="180" />
+                        <ColumnDefinition Width="180" />
+                        <ColumnDefinition Width="160" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="44" />
+                        <RowDefinition Height="44" />
+                        <RowDefinition Height="44" />
+                        <RowDefinition Height="44" />
+                        <RowDefinition Height="44" />
+                        <RowDefinition Height="44" />
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" Grid.Column="0"
+                               Text="TEL 上传周期 ms"
+                               VerticalAlignment="Center" />
+                    <TextBox Grid.Row="0" Grid.Column="1"
+                             Text="{Binding RateMs, UpdateSourceTrigger=PropertyChanged}"
+                             Height="30"
+                             VerticalContentAlignment="Center" />
+                    <Button Grid.Row="0" Grid.Column="2"
+                            Content="下发 RATE"
+                            Command="{Binding ApplyRateCommand}"
+                            Margin="12,0,0,0" />
+                    <TextBlock Grid.Row="0" Grid.Column="3"
+                               Text="推荐 50 ~ 5000，当前建议 100"
+                               Foreground="#6B7280"
+                               VerticalAlignment="Center"
+                               Margin="16,0,0,0" />
+
+                    <TextBlock Grid.Row="1" Grid.Column="0"
+                               Text="温度阈值 ℃"
+                               VerticalAlignment="Center" />
+                    <TextBox Grid.Row="1" Grid.Column="1"
+                             Text="{Binding TempHighC, UpdateSourceTrigger=PropertyChanged}"
+                             Height="30"
+                             VerticalContentAlignment="Center" />
+                    <Button Grid.Row="1" Grid.Column="2"
+                            Content="下发 TEMP_HI"
+                            Command="{Binding ApplyTempHighCommand}"
+                            Margin="12,0,0,0" />
+                    <TextBlock Grid.Row="1" Grid.Column="3"
+                               Text="上位机输入 ℃，发送时自动 x100"
+                               Foreground="#6B7280"
+                               VerticalAlignment="Center"
+                               Margin="16,0,0,0" />
+
+                    <TextBlock Grid.Row="2" Grid.Column="0"
+                               Text="倾角阈值 °"
+                               VerticalAlignment="Center" />
+                    <TextBox Grid.Row="2" Grid.Column="1"
+                             Text="{Binding TiltHighDegree, UpdateSourceTrigger=PropertyChanged}"
+                             Height="30"
+                             VerticalContentAlignment="Center" />
+                    <Button Grid.Row="2" Grid.Column="2"
+                            Content="下发 TILT_HI"
+                            Command="{Binding ApplyTiltHighCommand}"
+                            Margin="12,0,0,0" />
+                    <TextBlock Grid.Row="2" Grid.Column="3"
+                               Text="上位机输入 °，发送时自动 x100"
+                               Foreground="#6B7280"
+                               VerticalAlignment="Center"
+                               Margin="16,0,0,0" />
+
+                    <TextBlock Grid.Row="3" Grid.Column="0"
+                               Text="振动阈值 mg"
+                               VerticalAlignment="Center" />
+                    <TextBox Grid.Row="3" Grid.Column="1"
+                             Text="{Binding VibrationHighMg, UpdateSourceTrigger=PropertyChanged}"
+                             Height="30"
+                             VerticalContentAlignment="Center" />
+                    <Button Grid.Row="3" Grid.Column="2"
+                            Content="下发 VIB_HI"
+                            Command="{Binding ApplyVibrationHighCommand}"
+                            Margin="12,0,0,0" />
+                    <TextBlock Grid.Row="3" Grid.Column="3"
+                               Text="单位 mg"
+                               Foreground="#6B7280"
+                               VerticalAlignment="Center"
+                               Margin="16,0,0,0" />
+
+                    <TextBlock Grid.Row="4" Grid.Column="0"
+                               Text="自动上传 TEL"
+                               VerticalAlignment="Center" />
+                    <CheckBox Grid.Row="4" Grid.Column="1"
+                              IsChecked="{Binding AutoUploadEnabled}"
+                              VerticalAlignment="Center" />
+                    <Button Grid.Row="4" Grid.Column="2"
+                            Content="下发 AUTO_UPLOAD"
+                            Command="{Binding ApplyAutoUploadCommand}"
+                            Margin="12,0,0,0" />
+
+                    <TextBlock Grid.Row="5" Grid.Column="0"
+                               Text="报警蜂鸣器 BUZZER"
+                               VerticalAlignment="Center" />
+                    <CheckBox Grid.Row="5" Grid.Column="1"
+                              IsChecked="{Binding BuzzerEnabled}"
+                              VerticalAlignment="Center" />
+                    <StackPanel Grid.Row="5" Grid.Column="2"
+                                Orientation="Horizontal"
+                                Margin="12,0,0,0">
+                        <Button Content="下发"
+                                Width="60"
+                                Command="{Binding ApplyBuzzerCommand}"
+                                Margin="0,0,8,0" />
+                        <Button Content="强制关闭"
+                                Width="80"
+                                Command="{Binding DisableBuzzerCommand}" />
+                    </StackPanel>
+                    <TextBlock Grid.Row="5" Grid.Column="3"
+                               Text="建议默认关闭，避免持续蜂鸣"
+                               Foreground="#B45309"
+                               VerticalAlignment="Center"
+                               Margin="16,0,0,0" />
+                </Grid>
+            </Border>
+
+            <Border Background="White"
+                    CornerRadius="8"
+                    Padding="20">
+                <StackPanel>
+                    <TextBlock Text="最近操作"
+                               FontSize="18"
+                               FontWeight="SemiBold"
+                               Margin="0,0,0,12" />
+
+                    <TextBlock Text="{Binding LastOperationText}"
+                               FontFamily="Consolas" />
+                </StackPanel>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

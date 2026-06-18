@@ -1,0 +1,52 @@
+# .NET
+bin/
+obj/
+.vs/
+.idea/
+*.user
+*.suo
+*.rsuser
+*.pdb
+*.exe
+*.dll
+*.deps.json
+*.runtimeconfig.json
+
+# Generated app data
+logs/
+exports/
+reports/
+*.log
+
+# STM32 / CMake
+build/
+cmake-build-*/
+.cache/
+.settings/
+.vscode/
+compile_commands.json
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+.ninja_deps
+.ninja_log
+*.elf
+*.map
+*.hex
+*.bin
+*.o
+*.obj
+*.d
+*.su
+
+# Archives / temporary files
+*.zip
+*.7z
+*.rar
+*.tmp
+*.bak
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
